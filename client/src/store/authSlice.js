@@ -19,7 +19,7 @@ export const registerUser = createAsyncThunk('auth/register', async (payload, { 
     body: JSON.stringify(payload),
   });
   const data = await res.json();
-  if (!res.ok) return rejectWithValue(data.error || data.details?.[0]?.message || 'Ошибка регистрации');
+  if (!res.ok) return rejectWithValue(data.details?.[0]?.message || data.error || 'Ошибка регистрации');
   localStorage.setItem('token', data.token);
   return data;
 });

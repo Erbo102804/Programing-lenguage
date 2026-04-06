@@ -19,9 +19,7 @@ const registerValidationRules = [
 
   body('password')
     .notEmpty().withMessage('Пароль обязателен.')
-    .isLength({ min: 6 }).withMessage('Пароль должен содержать минимум 6 символов.')
-    .matches(/[A-Z]/).withMessage('Пароль должен содержать хотя бы одну заглавную букву.')
-    .matches(/[0-9]/).withMessage('Пароль должен содержать хотя бы одну цифру.'),
+    .isLength({ min: 6 }).withMessage('Пароль должен содержать минимум 6 символов.'),
 ];
 
 /**
